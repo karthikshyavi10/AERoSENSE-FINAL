@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AeroSense Interactive Map</title>
+    <meta charset="UTF-8">
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="map-body">
+
+<div class="header">
+    <h2>🌍 AeroSense Live AQI Map</h2>
+    <p>City: {{ city }}, {{ country }}</p>
+    <p>Temperature: {{ temp }} °C</p>
+    <p>AQI: {{ aqi }}</p>
+    <p class="small-text">Click anywhere on the map to get city, temperature, AQI, disease risk and precautions.</p>
+    <a href="/" class="back">Back</a>
+</div>
+
+<div id="map"></div>
+
+<script>
+    const CITY_NAME = "{{ city }}";
+    const COUNTRY = "{{ country }}";
+    const TEMPERATURE = Number("{{ temp }}");
+    const AQI_VALUE = Number("{{ aqi }}");
+    const LATITUDE = Number("{{ lat }}");
+    const LONGITUDE = Number("{{ lon }}");
+</script>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="{{ url_for('static', filename='js/map.js') }}"></script>
+
+</body>
+</html>

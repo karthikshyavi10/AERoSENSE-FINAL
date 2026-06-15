@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AeroSense</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="card">
+    <h1>🌍 AeroSense</h1>
+    <h3>Worldwide Air Quality & Weather System</h3>
+
+    {% if error %}
+    <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <form action="/predict" method="POST">
+        <input type="text" name="city" placeholder="Enter any world city" required>
+        <button type="submit">Check AQI & Weather</button>
+    </form>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AQI Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="result-bg" style="background-image:
+linear-gradient(135deg, rgba(2,6,23,0.45), rgba(124,58,237,0.40), rgba(236,72,153,0.35)),
+url('{{ background_image }}');">
+
+<div class="result">
+
+    <h1>🌍 {{ city }}, {{ country }}</h1>
+
+    <p>🌡 Temperature: {{ temp }} °C</p>
+    <p>💧 Humidity: {{ humidity }}%</p>
+    <p>☁ Weather: {{ weather_status }}</p>
+
+    <div class="aqi-box">
+        <h2>AQI: {{ aqi }}</h2>
+        <h3>{{ status }}</h3>
+    </div>
+
+    <div class="health-card">
+        <h2>🏥 Disease Risk</h2>
+        <p>{{ disease }}</p>
+    </div>
+
+    <div class="tips-card">
+        <h2>🛡 Precautions</h2>
+        <ul>
+            {% for tip in tips %}
+            <li>{{ tip }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <body class="result-bg"
+{% if background_image %}
+style="background-image:
+linear-gradient(135deg, rgba(2,6,23,0.50), rgba(124,58,237,0.40)),
+url('{{ background_image }}');"
+{% endif %}>
+
+    <a href="/map?city={{ city }}&country={{ country }}&temp={{ temp }}&aqi={{ aqi }}&lat={{ lat }}&lon={{ lon }}">
+        <button>Open Interactive Map</button>
+    </a>
+
+    <a href="/">
+        <button class="secondary-btn">Back to Home</button>
+    </a>
+
+</div>
+
+<div class="aqi-box" onclick="openPollutionPopup()">
+    <h2>AQI: {{ aqi }}</h2>
+    <h3>{{ status }}</h3>
+    <p class="click-text">Click to view pollutant levels</p>
+</div>
+
+<div id="pollutionPopup" class="popup-overlay">
+    <div class="popup-card">
+        <span class="close-btn" onclick="closePollutionPopup()">&times;</span>
+
+        <h2>🌫 Pollution Levels</h2>
+        <p><b>City:</b> {{ city }}, {{ country }}</p>
+
+        <div class="pollution-grid">
+            <div>
+                <h3>PM2.5</h3>
+                <p>{{ pm25 }} µg/m³</p>
+            </div>
+
+            <div>
+                <h3>PM10</h3>
+                <p>{{ pm10 }} µg/m³</p>
+            </div>
+
+            <div>
+                <h3>NO₂</h3>
+                <p>{{ no2 }} µg/m³</p>
+            </div>
+
+            <div>
+                <h3>CO</h3>
+                <p>{{ co }} µg/m³</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openPollutionPopup() {
+        document.getElementById("pollutionPopup").style.display = "flex";
+    }
+
+    function closePollutionPopup() {
+        document.getElementById("pollutionPopup").style.display = "none";
+    }
+</script>
+
+</body>
+</html>
